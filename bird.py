@@ -32,7 +32,6 @@ BIRD_FRAME_DATA = [
     [ 552, 0, 178, 167 ],  # Frame 13 (3행 4열)
 ]
 
-
 class Bird:
     def __init__(self):
         self.image = load_image('bird_animation.png')
@@ -55,7 +54,6 @@ class Bird:
     def draw(self):
         frame_int = int(self.frame)
         frame_data = BIRD_FRAME_DATA[frame_int]
-
 
         x = frame_data[0]
         y = frame_data[1]
