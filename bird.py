@@ -1,23 +1,32 @@
 from pico2d import *
 
+import game_framework
+
+pixel_per_meter = 10.0 / 0.3
+fly_speed_kmph = 50.0
+fly_speed_mph = fly_speed_kmph * 1000.0 / 60.0
+fly_speed_mps = fly_speed_mph / 60.0
+fly_speed_pps = fly_speed_mps * pixel_per_meter
+
+
 BIRD_FRAME_DATA = [
-    [0, 390, 150, 180],
-    [160, 390, 150, 180],
-    [315, 390, 160, 150],
-    [480, 390, 180, 120],
-    [670, 390, 180, 120],
+    [0, 390, 150, 180],  # Frame 0 (1행 1열)
+    [155, 390, 150, 180],  # Frame 1
+    [310, 390, 160, 150],  # Frame 2
+    [475, 390, 180, 120],  # Frame 3
+    [660, 390, 180, 120],  # Frame 4
 
-    [0, 195, 180, 140],
-    [185, 195, 160, 140],
-    [350, 195, 140, 140],
-    [495, 195, 140, 140],
-    [640, 195, 140, 140],
+    [0, 194, 180, 140],  # Frame 5 (2행 1열)
+    [185, 194, 160, 140],  # Frame 6
+    [350, 194, 140, 140],  # Frame 7
+    [495, 194, 140, 140],  # Frame 8
+    [640, 194, 140, 140],  # Frame 9
 
-    [0, 0, 150, 140],
-    [155, 0, 150, 140],
-    [310, 0, 180, 140],
-    [495, 0, 180, 180],
-    [690, 0, 140, 180],
+    [0, 0, 150, 140],  # Frame 10 (3행 1열)
+    [155, 0, 150, 140],  # Frame 11
+    [310, 0, 180, 140],  # Frame 12
+    [495, 0, 180, 180],  # Frame 13
+    [680, 0, 140, 180]  # Frame 14 (총 15개 프레임)
 ]
 
 
@@ -37,7 +46,7 @@ class Bird:
             self.dir = 1
         elif self.x > 1600:
             self.dir = -1
-        self.x += self.dir * 10
+        self.x += self.dir * fly_speed_pps * game_framework.frame_time
         pass
 
     def draw(self):
