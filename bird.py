@@ -8,6 +8,9 @@ fly_speed_mph = fly_speed_kmph * 1000.0 / 60.0
 fly_speed_mps = fly_speed_mph / 60.0
 fly_speed_pps = fly_speed_mps * pixel_per_meter
 
+time_per_action = 0.2
+action_per_time = 1.0 / time_per_action
+frames_per_action = 15
 
 BIRD_FRAME_DATA = [
     [0, 390, 150, 180],  # Frame 0 (1행 1열)
@@ -41,7 +44,7 @@ class Bird:
         pass
 
     def update(self):
-        self.frame = (self.frame + 1) % self.max_frame
+        self.frame = (self.frame + frames_per_action * action_per_time * game_framework.frame_time) % len(BIRD_FRAME_DATA)
         if self.x < 0:
             self.dir = 1
         elif self.x > 1600:
@@ -50,7 +53,8 @@ class Bird:
         pass
 
     def draw(self):
-        frame_data = BIRD_FRAME_DATA[self.frame]
+        frame_int = int(self.frame)
+        frame_data = BIRD_FRAME_DATA[frame_int]
 
 
         x = frame_data[0]
