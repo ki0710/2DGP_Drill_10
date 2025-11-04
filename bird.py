@@ -66,13 +66,13 @@ class Bird:
             self.image.clip_draw(
                 x, y, w, h,
                 self.x, self.y,
-                w, h
+                30, 30
             )
         else:
             self.image.clip_composite_draw(
                 x, y, w, h,
                 0, 'h',
                 self.x, self.y,
-                w, h
+                30, 30
             )
         pass
