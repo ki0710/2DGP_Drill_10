@@ -26,26 +26,40 @@ class Bird:
         self.image = load_image('bird_animation.png')
         self.x = 0
         self.y = 500
+        self.dir = 1
         self.frame = 0
         self.max_frame = len(BIRD_FRAME_DATA)
         pass
 
     def update(self):
-        self.x += 10
         self.frame = (self.frame + 1) % self.max_frame
+        if self.x < 0:
+            self.dir = 1
+        elif self.x > 1600:
+            self.dir = -1
+        self.x += self.dir * 10
         pass
 
     def draw(self):
         frame_data = BIRD_FRAME_DATA[self.frame]
+
 
         x = frame_data[0]
         y = frame_data[1]
         w = frame_data[2]
         h = frame_data[3]
 
-        self.image.clip_draw(
-            x, y, w, h,
-            self.x, self.y,
-            w, h
-        )
+        if self.dir == 1:
+            self.image.clip_draw(
+                x, y, w, h,
+                self.x, self.y,
+                w, h
+            )
+        else:
+            self.image.clip_composite_draw(
+                x, y, w, h,
+                0, 'h',
+                self.x, self.y,
+                w, h
+            )
         pass
